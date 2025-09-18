@@ -19,7 +19,7 @@ public class SmsService {
     }
     
     public void sendSms(String to, String body){
-        Message.creator(new PhoneNumber(to), new PhoneNumber(FROM_PHONE), body).create();
+        Message.creator(new PhoneNumber("+506" + to), new PhoneNumber(FROM_PHONE), body).create();
         
     }
 
