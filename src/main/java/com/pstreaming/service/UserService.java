@@ -30,8 +30,9 @@ public class UserService {
         if (existeByCorreo(request.getEmail())) {
             throw new RuntimeException("Este correo ya se encuentra registrado.");
         }
+        
         User user = new User();
-        Status status = statusRepository.findByName("ACTIVO");
+        Status status = statusRepository.findByName("Active");
         if (status == null) {
             throw new RuntimeException("Este usuario no cuenta con un estado definido.");
         }
@@ -95,7 +96,7 @@ public class UserService {
         if (user != null) {
             return user;
         }
-        Status status = statusRepository.findByName("ACTIVO");
+        Status status = statusRepository.findByName("Active");
         Rol rol = rolRepository.findByName("USER");
         
         user = new User();
